@@ -1,0 +1,47 @@
+[build-system]
+requires = ["hatchling>=1.18"]
+build-backend = "hatchling.build"
+
+[project]
+name = "llm-utils"
+version = "0.1.0"
+description = "Reusable Python utility functions collected across projects"
+readme = "README.md"
+requires-python = ">=3.9"
+license = {text = "MIT"}
+authors = [{name = "Your Name", email = "you@example.com"}]
+keywords = ["utilities", "helpers", "llm", "tooling"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+]
+
+[project.urls]
+Homepage = "https://example.com"
+Repository = "https://example.com/your/repo"
+
+[project.optional-dependencies]
+ocr = [
+  "aiofiles>=24.1",
+  "openpyxl>=3.1",
+  "pandas>=2.2",
+  "xlrd>=2.0",
+  "requests>=2.32",
+]
+# 개발 편의용
+dev = [
+  "pytest>=8",
+  "ruff>=0.5",
+  "black>=24.8",
+  "mypy>=1.11",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/llm_utils"]
+
